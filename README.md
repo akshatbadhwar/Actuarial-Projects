@@ -23,3 +23,15 @@ Welcome! This repository showcases Actuarial Projects focused on **Insurance Ana
     *   Identified claim frequency, severity and anomalies.
     *   Calculated loss ratios and evaluated adequacy of current pricing.
     *   Recommended **premium adjustments** based on actuarial experience rating.
+    
+**3️⃣⃣ Motor Insurance Pricing Engine & Risk Assessment (Excel + VBA))**
+
+*   **Tools**: Excel Formulas, Pivot Tables, Charts, VBA Automation and Actuarial Frequency Severity Modelling
+*   **Objective**: Develop an automated motor insurance pricing engine to calculate technical premiums, assess portfolio risk and evaluate profitability using experience-based methods.
+*   **Highlights**:
+    *   Analysed 200 motor insurance policies with Age, Location, Claims history and IDV. 
+    *   Applied frequency–severity modelling with multiplicative risk factors.
+    *   Automated premium calculation and portfolio aggregation using VBA. 
+    *   Incorporated expense loading and VaR-style capital multiplier.
+    *   Evaluated loss ratio, profitability and premium adequacy through dashboard reporting.
+    *   Calculated loss ratios and evaluated adequacy of current pricing.
