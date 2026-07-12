@@ -1,4 +1,4 @@
-**📘 IBNR Reserving Model (Excel + Python)**
+**📘 IBNR Reserving Model**
 
   This project involves developing an automated **IBNR (Incurred But Not Reported) Reserving Model** using **Excel and Python**. It analyses cumulative claims data across multiple accident years to estimate ultimate claims, calculate IBNR reserves and automate actuarial reserving using the **Chain Ladder Method**.
 
