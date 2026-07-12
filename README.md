@@ -1,6 +1,6 @@
 **📊 Actuarial Data Science and Insurance Analytics Portfolio**
 
-Welcome! This repository showcases Actuarial Projects focused on **Insurance Analytics, Pricing and Risk Assessment**. Each project demonstrates how Actuarial principles, Statistical methods and Data tools can be applied to real-world datasets to extract insights and support decision-making.
+This repository showcases Actuarial Projects focused on **Insurance Analytics, Pricing, Reserving and Risk Assessment**. Each project demonstrates how Actuarial principles, Statistical methods and Data tools can be applied to real-world datasets to extract insights and support decision-making.
 
 **📂 Projects**
 
@@ -35,3 +35,15 @@ Welcome! This repository showcases Actuarial Projects focused on **Insurance Ana
     *   Incorporated expense loading and VaR-style capital multiplier.
     *   Evaluated loss ratio, profitability and premium adequacy through dashboard reporting.
     *   Calculated loss ratios and evaluated adequacy of current pricing.
+    
+**4️⃣ IBNR Reserving Model (Excel + Python))**
+
+*   **Tools**: Excel, Python (Pandas, NumPy, OpenPyXL), Dashboarding, Chain Ladder Method and Actuarial Claims Reserving
+*   **Objective**: Develop an automated IBNR reserving model to estimate ultimate claims, calculate IBNR reserves and automate claims reserving using the Chain Ladder Method.
+*   **Highlights**:
+    *   Analysed cumulative claims data across multiple accident years using a structured claims development triangle. 
+    *   Calculated link ratios, selected development factors and cumulative development factors (CDFs) using the Chain Ladder Method.
+    *   Estimated ultimate claims and IBNR reserves through automated actuarial reserving calculations. 
+    *   Automated data processing, reserving calculations and Excel output using Python and OpenPyXL.
+    *   Developed an interactive dashboard with KPI cards, claims development heatmap and dynamic charts for reserving analysis.
+    *   Validated reserve adequacy and monitored portfolio liabilities through reported claims, ultimate claims and IBNR reserve analysis.
