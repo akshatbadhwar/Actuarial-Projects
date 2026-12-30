@@ -32,15 +32,15 @@ This project focused on:
 
 ## 📐 Key Actuarial & Pricing Formulae
 
-* **Seasonal Rainfall Index:** $\text{JJAS}_{r,t} = \text{Jun} + \text{Jul} + \text{Aug} + \text{Sep};\quad \%\text{ of Normal}_{r,t} = \frac{\text{JJAS}_{r,t}}{\text{30-Yr Mean JJAS}_r}$
+* **Seasonal Rainfall Index:** $JJAS_{r,t} = \text{Jun} + \text{Jul} + \text{Aug} + \text{Sep}$; &nbsp; $\% \text{ of } Normal_{r,t} = \frac{JJAS_{r,t}}{\text{30-Yr Mean } JJAS_r}$
 
-* **Pure Burning Cost:** $\text{Burning Cost}_r = \frac{1}{30}\sum_{t=1988..2017} \text{Payout}_{r,t}$
+* **Pure Burning Cost:** $\text{Burning } Cost_r = \frac{1}{30}\sum_{t=1988..2017} Payout_{r,t}$
 
-* **Gross Commercial Premium:** $\text{Risk-Loaded Cost}_r = \text{BC}_r \times (1 + 0.15);\quad \text{Gross Premium}_r = \frac{\text{Risk-Loaded Cost}_r}{1 - 0.15}$
+* **Gross Commercial Premium:** $\text{Risk-Loaded } Cost_r = BC_r \times (1 + 0.15)$; &nbsp; $\text{Gross } Premium_r = \frac{\text{Risk-Loaded } Cost_r}{1 - 0.15}$
 
-* **Rate-on-Line (RoL):** $\text{RoL}_r = \frac{\text{Gross Premium}_r}{\text{Sum Insured per Ha (₹25,000)}}$
+* **Rate-on-Line (RoL):** $RoL_r = \frac{\text{Gross } Premium_r}{\text{Sum Insured per Ha (₹25,000)}}$
 
-* **Pooled Annual Loss Ratio:** $\text{Pooled LR}_t = \frac{\sum_r (\text{Payout}_{r,t} \times 1{,}000\text{ ha})}{\sum_r (\text{Gross Premium}_r \times 1{,}000\text{ ha})}$
+* **Pooled Annual Loss Ratio:** $\text{Pooled } LR_t = \frac{\sum_r (Payout_{r,t} \times 1,000\text{ ha})}{\sum_r (\text{Gross } Premium_r \times 1,000\text{ ha})}$
 
 ## 📊 Tools & Techniques
 
