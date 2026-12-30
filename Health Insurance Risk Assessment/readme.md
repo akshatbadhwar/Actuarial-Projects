@@ -38,7 +38,7 @@ This project focused on:
 
 - **Multiplicative Rating Structure & Relativities:** $\mu_i = e^{\beta_0} \cdot \prod_j \left(e^{\beta_j}\right)^{x_{ij}} \quad \left(\text{Relativity}_j = e^{\beta_j}\right)$
 
-- **Response-Scale Error Metrics & Information Criterion:** $\text{RMSE} = \sqrt{\frac{1}{n}\sum_{i=1}^{n}(y_i - \hat{y}_i)^2}; \quad \text{MAE} = \frac{1}{n}\sum_{i=1}^{n}\lvert y_i - \hat{y}_i \rvert; \quad \text{AIC} = 2k - 2\ln(\hat{L})$
+- **Response-Scale Error Metrics & Information Criterion:** $\text{RMSE} = \sqrt{\frac{1}{n}\sum_{i=1}^{n}(y_i - \hat y_i)^2}$; $\text{MAE} = \frac{1}{n}\sum_{i=1}^{n}\lvert y_i - \hat y_i \rvert$; $\text{AIC} = 2k - 2\ln(\hat L)$
 
 ---
 
