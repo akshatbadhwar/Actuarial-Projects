@@ -1,4 +1,4 @@
-# 📘 Parametric Rainfall Insurance Backtest Model (R + Excel)
+# 📘 Parametric Monsoon Rainfall Backtest (R + Excel)
 
 This project involves developing an actuarial weather-index backtest and pricing model using **R and Excel**. It processes **30 years** of India Meteorological Department (IMD) monsoon data across three Indian subdivisions to price a **tiered drought cover**, test trigger sensitivity and quantify **geographic portfolio pooling** benefits.
 
@@ -32,11 +32,11 @@ This project focused on:
 
 ## 📐 Key Actuarial & Pricing Formulae
 
-* **Seasonal Rainfall Index:** $JJAS_{r,t} = \text{Jun} + \text{Jul} + \text{Aug} + \text{Sep}$; &nbsp; $\% \text{ of } Normal_{r,t} = \frac{JJAS_{r,t}}{\text{30-Yr Mean } JJAS_r}$
+* **Seasonal Rainfall Index:** $JJAS_{r,t} = \text{Jun} + \text{Jul} + \text{Aug} + \text{Sep}$;   $\% \text{ of } Normal_{r,t} = \frac{JJAS_{r,t}}{\text{30-Yr Mean } JJAS_r}$
 
 * **Pure Burning Cost:** $\text{Burning } Cost_r = \frac{1}{30}\sum_{t=1988..2017} Payout_{r,t}$
 
-* **Gross Commercial Premium:** $\text{Risk-Loaded } Cost_r = BC_r \times (1 + 0.15)$; &nbsp; $\text{Gross } Premium_r = \frac{\text{Risk-Loaded } Cost_r}{1 - 0.15}$
+* **Gross Commercial Premium:** $\text{Risk-Loaded } Cost_r = BC_r \times (1 + 0.15)$;   $\text{Gross } Premium_r = \frac{\text{Risk-Loaded } Cost_r}{1 - 0.15}$
 
 * **Rate-on-Line (RoL):** $RoL_r = \frac{\text{Gross } Premium_r}{\text{Sum Insured per Ha (₹25,000)}}$
 
