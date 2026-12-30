@@ -1,6 +1,6 @@
 # 📘 IBNR Reserving Model (Excel)
 
-This project develops an end-to-end, fully formula-driven commercial auto loss reserving and IBNR valuation model in **Excel**. Using historical NAIC Schedule P paid claims data from the Casualty Actuarial Society (CAS) Loss Reserving Database for **Employers Mutual Co. of Des Moines (`GRCODE 620`)** across **10 accident years (1988–1997)** and **\$553,119** (`$000`) in cumulative net earned premium, it implements dynamic paid development triangles, volume-weighted link ratios, Chain-Ladder and Bornhuetter-Ferguson reserving, and a priori Expected Loss Ratio (ELR) sensitivity testing as of **December 31, 1997**.
+This project develops an end-to-end, fully formula-driven commercial auto loss reserving and IBNR valuation model in **Excel**. Using historical NAIC Schedule P paid claims data from the Casualty Actuarial Society (CAS) Loss Reserving Database for **Employers Mutual Co. of Des Moines (GRCODE 620)** across **10 accident years (1988–1997)** and **\$553,119** (`$000`) in cumulative net earned premium, it implements dynamic paid development triangles, volume-weighted link ratios, Chain-Ladder and Bornhuetter-Ferguson reserving, and a priori Expected Loss Ratio (ELR) sensitivity testing as of **December 31, 1997**.
 
 ---
 
@@ -32,23 +32,33 @@ This project focused on:
 
 - **Age-to-Age & Volume-Weighted LDF:**
 
-  $$f_{i,j} = \frac{C_{i,j+1}}{C_{i,j}}; \qquad \hat{f}_j^{\text{wtd}} = \frac{\sum_{i=1}^{n-j} C_{i,j+1}}{\sum_{i=1}^{n-j} C_{i,j}}$$
+  ```math
+  f_{i,j} = \frac{C_{i,j+1}}{C_{i,j}}; \qquad \hat{f}_j^{\text{wtd}} = \frac{\sum_{i=1}^{n-j} C_{i,j+1}}{\sum_{i=1}^{n-j} C_{i,j}}
+  ```
 
 - **Cumulative Development Factor (CDF) & Implied % Paid:**
 
-  $$\text{CDF}_j = \left[\prod_{k=j}^{n-1} \hat{f}_k\right] \cdot f_{\text{tail}}; \qquad p_j = \frac{1}{\text{CDF}_j} \qquad (\text{at 12 Mo: } \text{CDF} = 3.961,\; p_1 = 25.2\%)$$
+  ```math
+  \text{CDF}_j = \left[\prod_{k=j}^{n-1} \hat{f}_k\right] \cdot f_{\text{tail}}; \qquad p_j = \frac{1}{\text{CDF}_j} \qquad (\text{at 12 Mo: } \text{CDF} = 3.961,\; p_1 = 25.2\%)
+  ```
 
 - **Chain-Ladder (CL) Ultimate & IBNR Reserve:**
 
-  $$\hat{U}_i^{\text{CL}} = C_i^{\text{latest}} \cdot \text{CDF}_{d_i}; \qquad \text{IBNR}_i^{\text{CL}} = \hat{U}_i^{\text{CL}} - C_i^{\text{latest}} = C_i^{\text{latest}}\!\left(\text{CDF}_{d_i} - 1\right)$$
+  ```math
+  \hat{U}_i^{\text{CL}} = C_i^{\text{latest}} \cdot \text{CDF}_{d_i}; \qquad \text{IBNR}_i^{\text{CL}} = \hat{U}_i^{\text{CL}} - C_i^{\text{latest}} = C_i^{\text{latest}}\left(\text{CDF}_{d_i} - 1\right)
+  ```
 
 - **Expected Loss Ratio (ELR) & Bornhuetter-Ferguson (BF) Reserve:**
 
-  $$\hat{U}_i^{\text{ELR}} = \text{EP}_i \cdot \text{ELR}; \qquad \text{IBNR}_i^{\text{BF}} = \hat{U}_i^{\text{ELR}}\!\left(1 - \frac{1}{\text{CDF}_{d_i}}\right); \qquad \hat{U}_i^{\text{BF}} = C_i^{\text{latest}} + \text{IBNR}_i^{\text{BF}}$$
+  ```math
+  \hat{U}_i^{\text{ELR}} = \text{EP}_i \cdot \text{ELR}; \qquad \text{IBNR}_i^{\text{BF}} = \hat{U}_i^{\text{ELR}}\left(1 - \frac{1}{\text{CDF}_{d_i}}\right); \qquad \hat{U}_i^{\text{BF}} = C_i^{\text{latest}} + \text{IBNR}_i^{\text{BF}}
+  ```
 
-- **A Priori ELR Sensitivity (BF Portfolio IBNR under Shock $\Delta\text{ELR} = \pm 5\%$):**
+- **A Priori ELR Sensitivity (BF Portfolio IBNR under Shock ΔELR = ±5%):**
 
-  $$\text{IBNR}^{\text{BF}}(\text{ELR} + \Delta) = \sum_{i=1988}^{1997} \text{EP}_i\,(\text{ELR} + \Delta)\!\left(1 - \frac{1}{\text{CDF}_{d_i}}\right)$$
+  ```math
+  \text{IBNR}^{\text{BF}}(\text{ELR} + \Delta) = \sum_{i=1988}^{1997} \text{EP}_i\,(\text{ELR} + \Delta)\left(1 - \frac{1}{\text{CDF}_{d_i}}\right)
+  ```
 
 ---
 
