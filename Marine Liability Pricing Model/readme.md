@@ -30,22 +30,30 @@ This project focused on:
 
 ## 📐 Key Actuarial Formulae
 
-- **Gross & Capped Net Adjusted Claim:** $G_i = I_i + D_i; \quad C_i^{\text{cap}} = \min\!\left(G_i \cdot f_{\text{inf}}(t_i) - D_i,\; L_i\right)$
+- **Gross & Capped Net Adjusted Claim:** $G_i = I_i + D_i; \quad C_i^{\text{cap}} = \min(G_i \cdot f_{\text{inf}}(t_i) - D_i, L_i)$
 - **Exposure-Weighted Attritional Burning Cost (< \$1M, *n* = 99):**
 
-  $$\text{BC}_{\text{wtd}} = \frac{\sum_{t=2018}^{2023} C_{t,\text{attr}}^{\text{cap}}}{\sum_{t=2018}^{2023} E_t} = \frac{\$58{,}030{,}604}{265{,}590{,}000\text{ GT}} = \$0.2185/\text{GT}$$
+  $$
+  \text{BC}_{\text{wtd}} = \frac{\sum_{t=2018}^{2023} C_{t,\text{attr}}^{\text{cap}}}{\sum_{t=2018}^{2023} E_t} = \frac{\$58{,}030{,}604}{265{,}590{,}000\text{ GT}} = \$0.2185/\text{GT}
+  $$
 
 - **2024 Attritional Pure Premium & Large Loss Loading:**
 
-  $$\text{PP}_{\text{attr}} = \text{BC}_{\text{wtd}} \cdot E_{2024}; \qquad \text{LL}_{\text{load}} = \frac{C_{\text{large}}^{\text{cap}}}{T_{\text{return}}}; \qquad \text{RP} = \text{PP}_{\text{attr}} + \text{LL}_{\text{load}}$$
+  $$
+  \text{PP}_{\text{attr}} = \text{BC}_{\text{wtd}} \cdot E_{2024}; \qquad \text{LL}_{\text{load}} = \frac{C_{\text{large}}^{\text{cap}}}{T_{\text{return}}}; \qquad \text{RP} = \text{PP}_{\text{attr}} + \text{LL}_{\text{load}}
+  $$
 
 - **Final Renewal Premium — Markup vs. Standard Actuarial Gross-Up:**
 
-  $$P_{\text{markup}} = \text{RP}(1 + e)(1 + m); \qquad P_{\text{gross-up}} = \frac{\text{RP}}{1 - e - m - c}$$
+  $$
+  P_{\text{markup}} = \text{RP}(1 + e)(1 + m); \qquad P_{\text{gross-up}} = \frac{\text{RP}}{1 - e - m - c}
+  $$
 
 - **2-Way Sensitivity Premium (Markup Basis, Severity Shock $\Delta_s$ & Return Period *T*):**
 
-  $$P(\Delta_s, T) = \left[\text{PP}_{\text{attr}}(1 + \Delta_s) + \frac{C_{\text{large}}^{\text{cap}}}{T}\right](1 + e)(1 + m)$$
+  $$
+  P(\Delta_s, T) = \left[\text{PP}_{\text{attr}}(1 + \Delta_s) + \frac{C_{\text{large}}^{\text{cap}}}{T}\right](1 + e)(1 + m)
+  $$
 
 ---
 
