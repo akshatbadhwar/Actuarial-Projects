@@ -24,13 +24,13 @@ This project focused on:
 - **Exposure-Weighted Burning Cost Engine:** Weights historical attritional capped losses across 265.59M GT of cumulative exposure (`$0.2185/GT`) to project 2024 Attritional Pure Premium (`$8,739,878`), benchmarked directly against an unweighted simple-average reference (`$8,841,969`).
 - **Large-Loss Separation & Dual Commercial Pricing:** Isolates `CLM-00100` (27 Dec 2022, `$5,253,947`) over a 1-in-20 year return period (`$262,697` load) and presents both Markup Basis (`$12,873,683`) and Standard Actuarial Gross-Up (`$15,004,292`) renewal premiums side by side.
 - **Interactive Claims Diagnostics & Sensitivity Grid:** Combines filterable portfolio breakdowns across Claim Type, Loss Location, Cause of Loss and Claim Status with a live 12-cell 2-way sensitivity matrix testing severity inflation against tail return periods.
-- **Executive Visual Suite:** Features five live-linked KPI cards, two clean single-series charts in a cohesive slate and muted teal palette—*Attritional Burning Cost ($/GT)* and *Total Capped Losses (By Claim Type)*—and concise actuarial takeaways.
+- **Executive Visual Suite:** Features five live-linked KPI cards, two clean single-series charts in a cohesive slate and muted teal palette—*Attritional Burning Cost (\$/GT)* and *Total Capped Losses (By Claim Type)*—and concise actuarial takeaways.
 
 ---
 
 ## 📐 Key Actuarial Formulae
 
-- **Gross & Capped Net Adjusted Claim:** $`G_i = I_i + D_i; \quad C_i^{\text{cap}} = \min(G_i \cdot f_{\text{inf}}(t_i) - D_i, L_i)`$
+- **Gross & Capped Net Adjusted Claim:** $G_i = I_i + D_i; \quad C_i^{\text{cap}} = \min(G_i \cdot f_{\text{inf}}(t_i) - D_i, L_i)$
 - **Exposure-Weighted Attritional Burning Cost (< \$1M, *n* = 99):**
 
   ```math
@@ -49,7 +49,7 @@ This project focused on:
   P_{\text{markup}} = \text{RP}(1 + e)(1 + m); \qquad P_{\text{gross-up}} = \frac{\text{RP}}{1 - e - m - c}
   ```
 
-- **2-Way Sensitivity Premium (Markup Basis, Severity Shock $`\Delta_s`$ & Return Period *T*):**
+- **2-Way Sensitivity Premium (Markup Basis, Severity Shock $\Delta_s$ & Return Period *T*):**
 
   ```math
   P(\Delta_s, T) = \left[\text{PP}_{\text{attr}}(1 + \Delta_s) + \frac{C_{\text{large}}^{\text{cap}}}{T}\right](1 + e)(1 + m)
