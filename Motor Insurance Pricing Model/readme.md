@@ -32,27 +32,15 @@ This project focused on:
 
 ## 📐 Key Actuarial Formulae
 
-* **Combined Multiplicative Risk Relativity:** $`R_i = R_{\text{Location}(i)} \times R_{\text{Claims}(i)}`$
+* **Combined Multiplicative Risk Relativity:** $R_i = R_{\text{Location}(i)} \times R_{\text{Claims}(i)}$
 
-* **Base Expected Claims (Pure Risk Premium):** $`E[C_i] = f_0 \cdot R_i \cdot (s \cdot \text{IDV}_i)`$
+* **Base Expected Claims (Pure Risk Premium):** $E[C_i] = f_0 \cdot R_i \cdot (s \cdot IDV_i)$
 
-* **Technical Premium & Expense Loading:**
+* **Technical Premium & Expense Loading:** $P_i = \frac{E[C_i]}{LR_{target}}$; &nbsp; $E_i = P_i \cdot e$; &nbsp; $m_{target} = 1 - LR_{target} - e$
 
-  ```math
-  P_i = \frac{E[C_i]}{\text{LR}_{\text{target}}}; \qquad E_i = P_i \cdot e; \qquad m_{\text{target}} = 1 - \text{LR}_{\text{target}} - e
-  ```
+* **Stressed Claims & Underwriting Profit (Fixed Inception Premium):** $C_i^{\text{stress}} = E[C_i](1 + \Delta_f)(1 + \Delta_s)$; &nbsp; $\Pi_i = P_i - C_i^{\text{stress}} - E_i$
 
-* **Stressed Claims & Underwriting Profit (Fixed Inception Premium):**
-
-  ```math
-  C_i^{\text{stress}} = E[C_i](1 + \Delta_f)(1 + \Delta_s); \qquad \Pi_i = P_i - C_i^{\text{stress}} - E_i
-  ```
-
-* **Portfolio Loss Ratio & Combined Ratio:**
-
-  ```math
-  \text{LR} = \frac{\sum_{i=1}^{n} C_i}{\sum_{i=1}^{n} P_i}; \qquad \text{CR} = \frac{\sum_{i=1}^{n} C_i + \sum_{i=1}^{n} E_i}{\sum_{i=1}^{n} P_i}
-  ```
+* **Portfolio Loss Ratio & Combined Ratio:** $\text{LR} = \frac{\sum_{i=1}^{n} C_i}{\sum_{i=1}^{n} P_i}$; &nbsp; $\text{CR} = \frac{\sum_{i=1}^{n} C_i + \sum_{i=1}^{n} E_i}{\sum_{i=1}^{n} P_i}$
 
 ## 📊 Tools & Techniques
 
