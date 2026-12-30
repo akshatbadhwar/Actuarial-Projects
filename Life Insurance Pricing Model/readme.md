@@ -1,80 +1,73 @@
-# 📘 IBNR Reserving Model (Excel)
+# 📘 Life Insurance Pricing Model (Excel)
 
-This project develops an end-to-end, fully formula-driven commercial auto loss reserving and IBNR valuation model in **Excel**. Using historical NAIC Schedule P paid claims data from the Casualty Actuarial Society (CAS) Loss Reserving Database for **Employers Mutual Co. of Des Moines (GRCODE 620)** across **10 accident years (1988–1997)** and **\$553,119** (`$000`) in cumulative net earned premium, it implements dynamic paid development triangles, volume-weighted link ratios, Chain-Ladder and Bornhuetter-Ferguson reserving, and a priori Expected Loss Ratio (ELR) sensitivity testing as of **December 31, 1997**.
-
----
+This project develops an end-to-end actuarial life pricing, reserving and profit-testing model in **Excel**. Using official **UN World Population Prospects (WPP) 2024** Indian single-age mortality tables (1950–2023), it prices a **25-year ₹1 Crore Level Term Assurance**, contrasts theoretical Equivalence pricing against commercial profit-tested rates and quantifies the **mortality–longevity natural hedge** under pandemic and interest shocks.
 
 ## 🔍 Problem Statement
 
-Commercial auto liability portfolios experience multi-year claim settlement lags driven by bodily injury litigation, medical cost inflation and delayed claim reporting. Relying solely on cumulative paid-to-date losses understates true liabilities, while pure multiplicative projections can overreact to early-lag volatility in immature accident years. Actuarial reserving requires **structured loss development triangles, credibility-weighted development factors and blended reserving methodologies** to establish defensible IBNR provisions.
+Equivalence Principle ratemaking balances expected premiums and benefits at a valuation interest rate, but overlooks shareholder capital costs (Risk Discount Rate), renewal expense inflation and early-year **New Business Strain**. Commercial life pricing requires deterministic cash-flow profit testing and stress analysis to ensure **actuarial soundness, target profitability and solvency resilience**.
 
 This project focused on:
 
-- Structuring a clean, auditable reserving architecture separating raw Schedule P claims data, dynamic loss triangles, link-ratio calibration, reserving calculations and executive reporting
-- Aggregating 55 observed cumulative paid loss records (`$298,630` total latest paid across 1988–1997, in `$000`) into a 10×10 accident-year by development-lag triangle
-- Calibrating Age-to-Age Link Ratios across lags `12–24` to `108–120` months, contrasting Simple Average vs. Volume-Weighted LDFs and deriving Cumulative Development Factors (CDFs) and implied `% Paid` patterns
-- Projecting ultimate claims and IBNR reserves side by side under the Chain-Ladder (CL), Expected Loss Ratio (ELR) and Bornhuetter-Ferguson (BF) methods using a dynamically derived `68.5%` a priori ELR
-- Implementing a `±5%` a priori ELR sensitivity grid (`63.5%`, `68.5%`, `73.5%`) and live reconciliation tie-outs to quantify assumption risk and verify reserve integrity
+* Constructing a dynamic single-age Indian life table (ages 0–100) across four benchmark years (1950, 1990, 2021 COVID and 2023) for Male and Female lives
 
----
+* Calculating Net, Gross Equivalence and UDD monthly instalment premiums for a 30-year-old policyholder
+
+* Projecting 25-year prospective net premium reserves (${}_tV$) and annual cash flows under a 10% Risk Discount Rate and 4.5% expense inflation
+
+* Calibrating a commercial annual rate for a 10% Profit Margin while measuring Year-1 strain, IRR and Payback Period
+
+* Testing yield, longevity and 2021 pandemic shocks across both protection and an Age-60 Immediate Annuity ($a_{60}$) check
 
 ## 📝 Key Features
 
-- **Dynamic Paid Development Triangle:** Transforms 55 historical Schedule P records into a live 10×10 cumulative paid claims triangle (`12 Mo` to `120 Mo`) with automated diagonal extraction for latest valuation-date paid losses (`$298,630` in `$000`).
-- **Link-Ratio & Development Pattern Engine:** Computes all 45 individual age-to-age link ratios, benchmarks Simple Average (`2.003` at `12–24`) against Volume-Weighted Selected LDFs (`1.991` at `12–24` down to `1.000` at `108–120`), incorporates an editable `1.000` tail factor and derives CDFs (`3.961` at `12 Mo`) and `% Paid` (`25.2%` to `100.0%`).
-- **Multi-Method Reserving Comparison:** Evaluates Chain-Ladder (`$99,779` IBNR; `72.0%` Ultimate LR), Expected Loss Ratio (`$379,139` Ultimate) and Bornhuetter-Ferguson (`$87,515` IBNR; `69.8%` Ultimate LR) in parallel for every accident year, anchoring the a priori ELR (`68.5%`) to the volume-weighted CL loss ratio of the five mature accident years (1988–1992).
-- **ELR Sensitivity & Governance Controls:** Tests BF reserve responsiveness across `-5%` (`63.5%`), Base (`68.5%`) and `+5%` (`73.5%`) a priori ELR scenarios, backed by automated reconciliation tie-out checks confirming Paid + IBNR equals Ultimate across both methods.
-- **Executive Visual Suite:** Features five live-linked KPI cards and three clean charts in a cohesive navy and slate palette—*IBNR Reserve by Accident Year (CL vs. BF)*, *Ultimate Loss Ratio by Accident Year* and *Total BF IBNR Sensitivity*.
+* **Dynamic Life Table Engine:** Computes full life-table functions ($q_x$, $p_x$, $l_x$, $d_x$, $\mu_{x+0.5}$, $e_x$) driven by live Sex and Year selectors via `INDEX/MATCH`, alongside an integrated $a_{60}$ annuity benchmark.
 
----
+* **Equivalence & Commercial Ratemaking:** Prices the base cover at 6.5% valuation interest with front-loaded acquisition (45% + ₹2,500) and renewal (4% + ₹500) expenses, contrasting break-even Equivalence (₹34,770/yr) against Goal-Seeked commercial pricing (₹39,904/yr).
 
-## 📐 Key Actuarial Formulae
+* **Reserving & Profit-Testing Ledger:** Feeds prospective reserves (peaking at ₹2,18,801 at $t = 15$) into a 25-year cash-flow schedule computing Profit Vector, Profit Signature, NPV, Profit Margin, IRR (with 0.00 audit check) and Payback metrics.
 
-- **Age-to-Age & Volume-Weighted LDF:**
+* **Stress Testing & Natural Hedge Matrix:** Benchmarks five fixed-premium scenarios (Base, Interest ±100 bps, Longevity −20% $q_x$ and empirical 2021 mortality) plus a Male vs. Female comparison to capture opposing term and annuity exposures.
 
-  ```math
-  f_{i,j} = \frac{C_{i,j+1}}{C_{i,j}}; \qquad \hat{f}_j^{\text{wtd}} = \frac{\sum_{i=1}^{n-j} C_{i,j+1}}{\sum_{i=1}^{n-j} C_{i,j}}
-  ```
+* **Executive Dashboard:** Centralises live assumption controls, five summary KPIs and four embedded charts (*Male Mortality Shift (1950–2023)*, *Prospective Reserve Trajectories*, *Emerging Profit Signature* and *Stress-Test Sensitivity*).
 
-- **Cumulative Development Factor (CDF) & Implied % Paid:**
+## 📐 Key Actuarial & Pricing Formulae
 
-  ```math
-  \text{CDF}_j = \left[\prod_{k=j}^{n-1} \hat{f}_k\right] \cdot f_{\text{tail}}; \qquad p_j = \frac{1}{\text{CDF}_j} \qquad (\text{at 12 Mo: } \text{CDF} = 3.961,\; p_1 = 25.2\%)
-  ```
+* **Equivalence Gross Annual Premium (**$G$**):**
 
-- **Chain-Ladder (CL) Ultimate & IBNR Reserve:**
+$$
+G = \frac{(S + E_{\text{clm}}) A^{1}_{30:25} + E_{\text{init}} + E_{\text{ren}}(\ddot{a}_{30:25} - 1)}{(1 - e_{\text{ren}})\ddot{a}_{30:25} - (e_{\text{init}} - e_{\text{ren}})}
+$$
 
-  ```math
-  \hat{U}_i^{\text{CL}} = C_i^{\text{latest}} \cdot \text{CDF}_{d_i}; \qquad \text{IBNR}_i^{\text{CL}} = \hat{U}_i^{\text{CL}} - C_i^{\text{latest}} = C_i^{\text{latest}}\left(\text{CDF}_{d_i} - 1\right)
-  ```
+* **Monthly Annuity-Due (UDD Approximation):** $\ddot{a}^{(12)}_{x:n} \approx \ddot{a}_{x:n} - \frac{11}{24}\left(1 - v^n \, {}_np_x\right)$
 
-- **Expected Loss Ratio (ELR) & Bornhuetter-Ferguson (BF) Reserve:**
+* **Prospective Net Premium Reserve (**${}_tV$**):** ${}_tV = S \cdot A^{1}_{x+t:n-t} - P \cdot \ddot{a}_{x+t:n-t}$
 
-  ```math
-  \hat{U}_i^{\text{ELR}} = \text{EP}_i \cdot \text{ELR}; \qquad \text{IBNR}_i^{\text{BF}} = \hat{U}_i^{\text{ELR}}\left(1 - \frac{1}{\text{CDF}_{d_i}}\right); \qquad \hat{U}_i^{\text{BF}} = C_i^{\text{latest}} + \text{IBNR}_i^{\text{BF}}
-  ```
+* **Profit Signature & Profit Margin:** $\text{PS}_t = {}_{t-1}p_x \cdot \text{Pr}_t$;
 
-- **A Priori ELR Sensitivity (BF Portfolio IBNR under Shock ΔELR = ±5%):**
+$$
+\text{Profit Margin} = \frac{\sum_{t=1}^{25} \text{PS}_t (1 + \text{RDR})^{-t}}{\text{EPV(Gross Premiums at RDR)}}
+$$
 
-  ```math
-  \text{IBNR}^{\text{BF}}(\text{ELR} + \Delta) = \sum_{i=1988}^{1997} \text{EP}_i\,(\text{ELR} + \Delta)\left(1 - \frac{1}{\text{CDF}_{d_i}}\right)
-  ```
-
----
+* **Complete Life Expectancy & Age-60 Annuity:** $\mathring{e}_0 = \sum_{t=1}^{100} \frac{l_t}{l_0} + 0.5; \quad a_{60} = \sum_{t=1}^{40} v^t \frac{l_{60+t}}{l_{60}}$
 
 ## 📊 Tools & Techniques
 
-- **Excel:** Fully formula-driven modelling using `SUMIFS`, `INDEX/COUNT`, `AVERAGE`, `SUMPRODUCT`, `IF`, `ROUND` and structured cross-sheet linking with zero volatile functions or hardcoded outputs.
-- **Actuarial GI Reserving:** Paid loss development triangulation, volume-weighted vs. simple-average link-ratio selection, tail-factor governance, Chain-Ladder projection, Expected Loss Ratio benchmarking and Bornhuetter-Ferguson credibility blending.
-- **Sensitivity & Assumption Testing:** Live a priori ELR stress testing (`-5%`, Base, `+5%`) isolating reserve responsiveness to prior loss ratio assumptions across immature accident years.
-- **Model Governance & Reporting:** Strict separation of raw Schedule P data, triangulation, factor calibration, reserving engine and executive reporting, colour-coded assumption cells, live tie-out checks and full formula reconciliation.
+* **Excel:** Multi-tab macro-free modelling, `INDEX/MATCH`, `SUMPRODUCT`, `IRR`, `IFERROR`, `Goal Seek`, `Data Validation` and dynamic charts
 
----
+* **Actuarial Modelling (CM1):** Single-age life tables, UDD fractional-annuity adjustment, Equivalence ratemaking, prospective reserving and deterministic profit testing
+
+* **Profitability & Capital Metrics:** NPV, Profit Margin, IRR (verified via NPV-at-IRR = 0.00), Payback Period, Discounted Payback and New Business Strain
+
+* **Risk & Scenario Analysis:** Historical mortality shifts (1950–2023), gender rate differentiation, interest-rate sensitivity (±100 bps) and pandemic stress testing
 
 ## 📈 Key Insights
 
-- **Reserve Adequacy (All Figures in \$000):** Against **\$553,119** in net earned premium and **\$298,630** in paid claims (54.0% paid-to-date loss ratio), Chain-Ladder projects **\$99,779** in IBNR (**\$398,409** Ultimate; 72.0% LR), whereas Bornhuetter-Ferguson projects **\$87,515** in IBNR (**\$386,145** Ultimate; 69.8% LR).
-- **Bornhuetter-Ferguson Stabilization:** Blending actual paid emergence with the **68.5%** mature-year a priori ELR reduces total IBNR by **\$12,264 (-12.3%)** vs. Chain-Ladder—preventing early paid fluctuations from being leveraged by high early-lag CDFs (`3.961` at 12 Mo).
-- **Severe Recent-Year Reserve Concentration:** The three most recent accident years (1995–1997) account for **\$91,719 (91.9%)** of total CL IBNR and **\$79,320 (90.6%)** of total BF IBNR; on 1997 alone (`25.2%` paid), BF trims projected IBNR by **\$8,043** (`$48,450 → $40,407`) and moderates Ultimate LR from **82.2%** to **72.0%**.
-- **Rapid Commercial Auto Settlement Pattern:** Paid claims reach **50.3%** of ultimate by 24 months, **87.9%** by 48 months and **98.0%** by 72 months, with development virtually complete by 108 months (`108–120` LDF = `1.000`), supporting a neutral `1.000` tail factor.
-- **A Priori ELR Sensitivity:** Each **±5 percentage point** shift in the a priori ELR (`63.5%` to `73.5%`) moves total BF IBNR symmetrically by **±\$6,384 (±7.3%)**—ranging from **\$81,132** (Low) to **\$93,899** (High)—demonstrating that even under the +5% stress case, BF remains below the unadjusted Chain-Ladder estimate (`$99,779`).
+* **Equivalence vs. Commercial Gap:** Break-even pricing (₹34,770/yr) yields a **−1.66% Profit Margin** (−₹5,654 NPV) once a 10% RDR and 4.5% expense inflation apply; achieving \~10% margin requires a **+14.8% uplift to ₹39,904/yr** (₹39,054 NPV; 50.26% IRR).
+
+* **New Business Strain & Reserve Curve:** Front-loaded acquisition costs generate Year-1 strain of **−₹12,938**, turning cash-flow positive in Year 3 (Year 4 discounted) while the net premium reserve peaks at **₹2,18,801** at duration 15.
+
+* **2021 Pandemic Stress Impact:** Substituting 2021 Indian mortality cuts Term Margin from +9.99% to **−25.59%** (−₹99,217 NPV) and raises break-even rates +45.5% (to ₹50,582), while reducing $a_{60}$ annuity liability by **−10.6%** (10.32 to 9.23).
+
+* **Natural Hedge vs. Yield Risk:** A −20% longevity improvement lifts Term Margin to **+25.16%** (₹98,729 NPV) while raising $a_{60}$ +5.8% (to 10.92), illustrating mortality–longevity offsetting; in contrast, a −100 bps yield drop pressures both lines (Term Margin 6.35%; $a_{60}$ 11.11).
+
+* **Gender Rate Differential:** Longer Female life expectancy at birth (73.59 vs. 70.52 years; +4.35%) drives a **−40.21% Term discount** (₹20,789 vs. ₹34,770/yr) alongside a +5.52% higher annuity factor (10.89 vs. 10.32).
