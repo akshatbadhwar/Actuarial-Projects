@@ -30,23 +30,15 @@ This project focused on:
 
 ## 📐 Key Actuarial & Statistical Formulae
 
-- **Welch's Two-Sample *t*-Statistic (Unequal Variances):** $`t = \frac{\bar{x}_1 - \bar{x}_2}{\sqrt{\frac{s_1^2}{n_1} + \frac{s_2^2}{n_2}}}`$
+- **Welch's Two-Sample *t*-Statistic (Unequal Variances):** $t = \frac{\bar{x}_1 - \bar{x}_2}{\sqrt{\frac{s_1^2}{n_1} + \frac{s_2^2}{n_2}}}$
 
-- **Interaction OLS Regression (Dropping `sex`):**
+- **Interaction OLS Regression (Dropping `sex`):** $Y_i = \beta_0 + \beta_1 \text{Age} + \beta_2 \text{BMI} + \beta_3 \text{Smoker} + \beta_4 (\text{BMI} \times \text{Smoker}) + \beta_5 \text{Children} + \gamma_r \text{Region} + \varepsilon_i$
 
-  ```math
-  Y_i = \beta_0 + \beta_1 \text{Age} + \beta_2 \text{BMI} + \beta_3 \text{Smoker} + \beta_4 (\text{BMI} \times \text{Smoker}) + \beta_5 \text{Children} + \gamma_r \text{Region} + \varepsilon_i
-  ```
+- **Gamma GLM (Log Link) & Variance Structure:** $\ln(\mu_i) = X_i^T \beta, \quad Y_i \sim \text{Gamma}(\mu_i, \varphi), \quad \text{Var}(Y_i) = \varphi \mu_i^2$
 
-- **Gamma GLM (Log Link) & Variance Structure:** $`\ln(\mu_i) = X_i^T \beta, \quad Y_i \sim \text{Gamma}(\mu_i, \varphi), \quad \text{Var}(Y_i) = \varphi \mu_i^2`$
+- **Multiplicative Rating Structure & Relativities:** $\mu_i = e^{\beta_0} \cdot \prod_j \left(e^{\beta_j}\right)^{x_{ij}} \quad \left(\text{Relativity}_j = e^{\beta_j}\right)$
 
-- **Multiplicative Rating Structure & Relativities:** $`\mu_i = e^{\beta_0} \cdot \prod_j \left(e^{\beta_j}\right)^{x_{ij}} \quad \left(\text{Relativity}_j = e^{\beta_j}\right)`$
-
-- **Response-Scale Error Metrics & Information Criterion:**
-
-  ```math
-  \text{RMSE} = \sqrt{\frac{1}{n}\sum_{i=1}^{n}(y_i - \hat{y}_i)^2}; \quad \text{MAE} = \frac{1}{n}\sum_{i=1}^{n}|y_i - \hat{y}_i|; \quad \text{AIC} = 2k - 2\ln(\hat{L})
-  ```
+- **Response-Scale Error Metrics & Information Criterion:** $\text{RMSE} = \sqrt{\frac{1}{n}\sum_{i=1}^{n}(y_i - \hat{y}_i)^2}; \quad \text{MAE} = \frac{1}{n}\sum_{i=1}^{n}\lvert y_i - \hat{y}_i \rvert; \quad \text{AIC} = 2k - 2\ln(\hat{L})$
 
 ---
 
